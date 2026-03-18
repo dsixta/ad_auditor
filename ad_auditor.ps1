@@ -138,6 +138,7 @@ param (
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $RunTime = Get-Date
+Add-Type -AssemblyName System.Web
 
 # ─── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -1006,7 +1007,8 @@ function Invoke-ADAudit {
     Write-Host "  ==========================================" -ForegroundColor Cyan
     Write-Host "  Summary" -ForegroundColor Cyan
     Write-Host "  ==========================================" -ForegroundColor Cyan
-    Write-Host ("  Health Score : {0}/100  (Grade {1})" -f $score.Score, $score.Grade) -ForegroundColor ($score.Score -ge 75 ? "Green" : ($score.Score -ge 50 ? "Yellow" : "Red"))
+    $scoreColor = if ($score.Score -ge 75) { "Green" } elseif ($score.Score -ge 50) { "Yellow" } else { "Red" }
+    Write-Host ("  Health Score : {0}/100  (Grade {1})" -f $score.Score, $score.Grade) -ForegroundColor $scoreColor
     Write-Host ""
     foreach ($key in $auditMap.Keys) {
         if ($results.ContainsKey($key)) {
