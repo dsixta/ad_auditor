@@ -1,0 +1,12 @@
+# Never commit real audit output
+output/
+ADReport_*/
+*.html
+*.csv
+*.log
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

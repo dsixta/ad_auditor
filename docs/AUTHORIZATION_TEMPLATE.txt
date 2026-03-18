@@ -1,0 +1,26 @@
+AD AUDIT AUTHORIZATION CHECKLIST
+=================================
+Complete this checklist and obtain written sign-off BEFORE running ad_auditor.ps1.
+
+Organization:  ___________________________________
+Domain:        ___________________________________
+Date:          ___________________________________
+Performed by:  ___________________________________
+
+[ ] I am an authorized administrator of this Active Directory environment,
+    OR I have received written authorization from the domain/system owner.
+
+[ ] The scope of this audit has been agreed upon:
+    Full domain / Specific OU: ___________________________________
+
+[ ] I understand this script performs READ-ONLY queries and makes no changes to AD.
+
+[ ] I will store the output reports securely and not share them outside
+    authorized personnel.
+
+[ ] The results of this audit will be used only for security improvement
+    within this organization.
+
+Authorized by (name / title): ___________________________________
+Signature: ___________________________________
+Date: ___________________________________
